@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../config/auth.php';
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 iniciar_sesion_cafetinull();
 if (empty($_SESSION['admin_autenticado'])) {
     header('Location: login.php');
@@ -17,6 +20,7 @@ $csrf = crear_token_csrf();
     <meta name="theme-color" content="#873311">
     <title>Panel de administración - CafetiNull</title>
     <link rel="stylesheet" href="../css/sistema.css">
+    <link rel="stylesheet" href="../css/pedidos.css">
 </head>
 <body>
     <header class="encabezado">
@@ -47,6 +51,7 @@ $csrf = crear_token_csrf();
             <div class="panel-resumen">
                 <div class="resumen-item"><strong id="total-productos">—</strong><span>Productos</span></div>
                 <div class="resumen-item"><strong id="total-clientes">—</strong><span>Clientes</span></div>
+                <div class="resumen-item"><strong id="total-pedidos">—</strong><span>Pedidos</span></div>
             </div>
         </section>
 
@@ -114,10 +119,24 @@ $csrf = crear_token_csrf();
             </div>
             <p class="nota-privacidad">Los datos de esta sección son privados. Cierra sesión al terminar de administrar los registros.</p>
         </section>
+
+        <section class="tarjeta panel-seccion" aria-labelledby="titulo-pedidos-admin">
+            <div class="panel-titulo-seccion">
+                <div><p class="eyebrow">VENTAS</p><h2 id="titulo-pedidos-admin">Administrar pedidos</h2></div>
+                <p class="texto-secundario">Consulta pedidos, revisa los artículos y actualiza su estado. No se procesan pagos en línea.</p>
+            </div>
+            <p id="estado-pedidos" class="mensaje-formulario" role="status" aria-live="polite"></p>
+            <div class="tabla-responsive" role="region" aria-label="Lista de pedidos" tabindex="0">
+                <table class="tabla-pedidos">
+                    <thead><tr><th>Pedido</th><th>Cliente</th><th>Entrega</th><th>Productos</th><th>Total</th><th>Fecha</th><th>Estado</th><th>Actualizar</th></tr></thead>
+                    <tbody id="tabla-pedidos"><tr><td colspan="8">Cargando pedidos…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
     <footer class="pie-pagina"><p>&copy; <span id="anio-actual"></span> CafetiNull · Administración</p></footer>
     <script src="../js/responsive.js" defer></script>
-    <script src="../js/admin.js" defer></script>
+    <script src="../js/admin.js?v=orders-1" defer></script>
 </body>
 </html>

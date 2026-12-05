@@ -50,6 +50,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     <meta name="theme-color" content="#873311">
     <title>Acceso de administración - CafetiNull</title>
     <link rel="stylesheet" href="../css/sistema.css">
+    <link rel="stylesheet" href="../css/pedidos.css">
 </head>
 <body>
     <header class="encabezado">
@@ -70,7 +71,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         <section class="tarjeta tarjeta-registro">
             <p class="eyebrow">ÁREA RESTRINGIDA</p>
             <h1>Acceso administrador</h1>
-            <p class="texto-intro">Inicia sesión para administrar los productos del menú y los clientes registrados.</p>
+            <p class="texto-intro">Inicia sesión para administrar productos, clientes y pedidos de CafetiNull.</p>
             <form method="post" class="form-vertical" autocomplete="on">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
                 <div class="campo">

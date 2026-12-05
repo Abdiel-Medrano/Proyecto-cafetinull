@@ -54,10 +54,15 @@ if ($method === 'GET') {
 if ($method === 'POST') {
     iniciar_sesion_cafetinull();
     $body = leer_json();
-    $esAdministrador = !empty($_SESSION['admin_autenticado']);
+
+    // El registro público y las operaciones del panel comparten este endpoint.
+    // Solo tratamos la solicitud como administrativa cuando el JS del panel
+    // envía explícitamente X-Admin-Action: 1. Así, un visitante que tenga
+    // abierta una sesión administrativa también puede usar registro.html.
+    $esAccionAdministrativa = (string)($_SERVER['HTTP_X_ADMIN_ACTION'] ?? '') === '1';
     $id = filter_var($body['id'] ?? null, FILTER_VALIDATE_INT);
 
-    if ($esAdministrador) {
+    if ($esAccionAdministrativa) {
         exigir_admin_api(true);
         if ($id !== false && $id !== null && $id < 1) {
             responder_json(['error' => 'El identificador del cliente no es válido.'], 400);
@@ -159,6 +164,9 @@ if ($method === 'DELETE') {
         responder_json(['mensaje' => 'Cliente eliminado correctamente.']);
     } catch (PDOException $exception) {
         error_log('CafetiNull clientes DELETE: ' . $exception->getMessage());
+        if ($exception->getCode() === '23000') {
+            responder_json(['error' => 'No se puede eliminar este cliente porque tiene pedidos asociados. Conservamos el historial de ventas.'], 409);
+        }
         responder_json(['error' => 'No fue posible eliminar el cliente.'], 500);
     }
 }

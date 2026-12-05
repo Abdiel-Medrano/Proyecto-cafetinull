@@ -4,27 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#873311">
-    <meta name="description" content="Conoce el menú de CafetiNull.">
-    <title>Menú - CafetiNull</title>
+    <meta name="description" content="Conoce el menú y realiza tu pedido en CafetiNull.">
+    <title>Menú y pedidos - CafetiNull</title>
     <link rel="stylesheet" href="css/sistema.css">
+    <link rel="stylesheet" href="css/pedidos.css">
 </head>
 <body>
     <header class="encabezado">
         <a class="marca" href="menu.html" aria-label="CafetiNull, ir al menú">
             <img src="img/cafetinull.png" alt="Logo de CafetiNull">
-            <span class="marca-texto">
-                <strong>CafetiNull</strong>
-                <small>Menú</small>
-            </span>
+            <span class="marca-texto"><strong>CafetiNull</strong><small>Menú y pedidos</small></span>
         </a>
-
         <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación"
                 aria-controls="nav-principal" aria-expanded="false">
             <span class="menu-toggle-icon" aria-hidden="true">☰</span>
         </button>
-
         <nav id="nav-principal" class="nav-principal" aria-label="Navegación principal">
             <a href="menu.html" aria-current="page">Menú</a>
+            <a href="#pedido">Mi pedido <span id="contador-carrito" class="contador-carrito">0</span></a>
             <a href="registro.html" class="btn-nav-naranja">Registro de clientes</a>
         </nav>
     </header>
@@ -33,7 +30,7 @@
         <section class="introduccion-menu">
             <p class="eyebrow">CAFETINULL</p>
             <h1>Nuestro menú</h1>
-            <p>Conoce nuestras opciones de café, baguettes, frappés y pastel.</p>
+            <p>Elige tus favoritos y realiza tu pedido para recoger en cafetería o recibir a domicilio.</p>
         </section>
 
         <section class="filtros" aria-label="Filtrar productos por categoría">
@@ -47,19 +44,51 @@
         <p id="estado-menu" class="estado-pagina" role="status" aria-live="polite">Cargando menú…</p>
         <section class="grid-menu" id="grid-productos" aria-label="Productos disponibles"></section>
 
-        <section class="llamada-registro" aria-labelledby="titulo-registro">
-            <div>
-                <h2 id="titulo-registro">¿Quieres registrarte?</h2>
-                <p>Comparte tus datos para formar parte de CafetiNull.</p>
+        <section id="pedido" class="tarjeta carrito-seccion" aria-labelledby="titulo-pedido">
+            <div class="panel-titulo-seccion">
+                <div><p class="eyebrow">TU COMPRA</p><h2 id="titulo-pedido">Mi pedido</h2></div>
+                <p class="texto-secundario">Agrega productos y confirma cómo deseas recibirlos.</p>
             </div>
+            <div id="carrito-vacio" class="mensaje-vacio">Todavía no agregas productos a tu pedido.</div>
+            <div id="lista-carrito" class="lista-carrito" aria-live="polite"></div>
+            <div class="resumen-carrito">
+                <button type="button" id="vaciar-carrito" class="btn-gris">Vaciar carrito</button>
+                <p>Total estimado: <strong id="total-carrito">$0.00</strong></p>
+            </div>
+
+            <form id="form-pedido" class="form-admin-grid formulario-pedido" novalidate>
+                <h3 class="campo-ancho">Datos de contacto</h3>
+                <div class="campo"><label for="pedido-nombre">Nombre completo</label><input type="text" id="pedido-nombre" maxlength="120" autocomplete="name" required></div>
+                <div class="campo"><label for="pedido-telefono">Teléfono</label><input type="tel" id="pedido-telefono" maxlength="20" autocomplete="tel" inputmode="tel" required></div>
+                <div class="campo"><label for="pedido-correo">Correo electrónico</label><input type="email" id="pedido-correo" maxlength="120" autocomplete="email" required></div>
+                <div class="campo"><label for="tipo-entrega">¿Cómo deseas recibirlo?</label>
+                    <select id="tipo-entrega" required>
+                        <option value="recoger">Recoger en cafetería</option>
+                        <option value="domicilio">Entrega a domicilio</option>
+                    </select>
+                </div>
+                <div class="campo campo-ancho" id="bloque-direccion" hidden>
+                    <label for="direccion-entrega">Dirección de entrega</label>
+                    <input type="text" id="direccion-entrega" maxlength="255" autocomplete="street-address" placeholder="Calle, número, colonia y referencias">
+                </div>
+                <div class="campo campo-ancho"><label for="notas-pedido">Notas adicionales (opcional)</label><textarea id="notas-pedido" rows="3" maxlength="500" placeholder="Ej. indicaciones para encontrar el domicilio"></textarea></div>
+                <div class="campo campo-trampa" aria-hidden="true"><label for="pedido-sitio">No completar</label><input id="pedido-sitio" type="text" tabindex="-1" autocomplete="off"></div>
+                <div class="campo-ancho aviso-sin-pago">
+                    <strong>Pedido sin pago en línea.</strong>
+                    <span>Esta página solo registra tu pedido. No se realiza ningún cobro ni se solicitan datos bancarios.</span>
+                </div>
+                <div class="campo-ancho"><button type="submit" id="btn-confirmar-pedido" class="btn-naranja btn-confirmar-pedido">Confirmar pedido</button></div>
+            </form>
+            <p id="estado-pedido" class="mensaje-formulario" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="llamada-registro" aria-labelledby="titulo-registro">
+            <div><h2 id="titulo-registro">¿Quieres registrarte?</h2><p>También puedes registrar tus datos como cliente de CafetiNull.</p></div>
             <a class="btn-naranja enlace-boton" href="registro.html">Registrarme</a>
         </section>
     </main>
 
-    <footer class="pie-pagina">
-        <p>&copy; <span id="anio-actual"></span> CafetiNull <a href="admin/login.php">Administración</a></p>
-    </footer>
-
+    <footer class="pie-pagina"><p>&copy; <span id="anio-actual"></span> CafetiNull <a href="admin/login.php">Administración</a></p></footer>
     <script src="js/responsive.js" defer></script>
     <script src="js/menu.js" defer></script>
 </body>

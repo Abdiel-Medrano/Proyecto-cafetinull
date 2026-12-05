@@ -87,3 +87,8 @@ Utiliza el usuario y contraseña configurados en `config/secrets.php`.
 ## Nota sobre datos
 
 La tabla `clientes` contiene información personal. Restringe su consulta al panel administrativo, limita quién puede utilizar la cuenta administradora y conserva respaldos seguros.
+
+
+## Sistema de pedidos
+
+Antes de publicar, crear las tablas `pedidos` y `detalle_pedido` ejecutando `database/migracion_agregar_pedidos.sql` en la base existente. Para una instalación nueva, el archivo `cafetinull_db.sql` ya incluye las cuatro tablas. No hay pasarela ni proceso de pagos en línea.

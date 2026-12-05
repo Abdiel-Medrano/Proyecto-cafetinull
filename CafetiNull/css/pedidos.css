@@ -1,0 +1,34 @@
+/* Estilos adicionales del carrito y la gestión de pedidos. */
+.carrito-seccion { width: min(1100px, calc(100% - 36px)); max-width: 1100px; margin: 0 auto 42px; }
+.lista-carrito { display: grid; gap: 10px; }
+.item-carrito { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo-secundario); }
+.item-carrito-info { display: grid; gap: 4px; min-width: 0; }
+.item-carrito-info strong { overflow-wrap: anywhere; }
+.item-carrito-info span { color: var(--texto-secundario); font-size: .9rem; }
+.controles-cantidad { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.controles-cantidad button { min-width: 34px; min-height: 34px; border: 1px solid var(--borde); border-radius: 7px; background: #514740; color: white; font-weight: 800; cursor: pointer; }
+.controles-cantidad .btn-quitar-item { padding: 0 10px; background: #853a30; font-size: .82rem; }
+.resumen-carrito { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 18px 0 22px; padding: 14px 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.resumen-carrito p { margin: 0; font-size: 1.08rem; }
+.resumen-carrito strong { color: #ffad7f; font-size: 1.3rem; }
+.btn-agregar-carrito { min-height: 42px; margin-top: 12px; padding: 9px 13px; cursor: pointer; }
+.precio-producto { display: flex; flex-direction: column; align-items: flex-start; }
+.formulario-pedido { margin-top: 18px; }
+.formulario-pedido h3 { margin: 4px 0 0; }
+.formulario-pedido.pedido-desactivado { opacity: .55; }
+.aviso-sin-pago { display: grid; gap: 5px; padding: 13px 15px; border-left: 4px solid var(--naranja); border-radius: 8px; background: var(--fondo-secundario); color: var(--texto-secundario); font-size: .9rem; }
+.aviso-sin-pago strong { color: var(--texto); }
+.btn-confirmar-pedido { width: 100%; min-height: 48px; padding: 12px 18px; cursor: pointer; }
+.btn-confirmar-pedido:disabled { opacity: .65; cursor: wait; }
+.contador-carrito { display: inline-flex; min-width: 22px; min-height: 22px; align-items: center; justify-content: center; margin-left: 4px; padding: 2px 6px; border-radius: 999px; background: var(--naranja); color: #fff; font-size: .76rem; }
+.select-estado-pedido { min-width: 145px; min-height: 36px; padding: 6px 8px; border: 1px solid var(--borde); border-radius: 7px; background: #292421; color: var(--texto); }
+.tabla-pedidos { min-width: 1100px !important; }
+.tabla-pedidos small { color: var(--texto-secundario); }
+@media (max-width: 520px) {
+    .carrito-seccion { width: calc(100% - 26px); padding: 18px 14px; }
+    .item-carrito { align-items: flex-start; flex-direction: column; }
+    .controles-cantidad { width: 100%; justify-content: flex-start; }
+    .resumen-carrito { align-items: stretch; flex-direction: column; }
+    .resumen-carrito > button { width: 100%; min-height: 42px; }
+    .resumen-carrito p { text-align: right; }
+}

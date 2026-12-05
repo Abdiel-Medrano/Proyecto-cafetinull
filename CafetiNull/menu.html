@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#873311">
+    <meta name="description" content="Conoce el menú de CafetiNull.">
+    <title>Menú - CafetiNull</title>
+    <link rel="stylesheet" href="css/sistema.css">
+</head>
+<body>
+    <header class="encabezado">
+        <a class="marca" href="menu.html" aria-label="CafetiNull, ir al menú">
+            <img src="img/cafetinull.png" alt="Logo de CafetiNull">
+            <span class="marca-texto">
+                <strong>CafetiNull</strong>
+                <small>Menú</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación"
+                aria-controls="nav-principal" aria-expanded="false">
+            <span class="menu-toggle-icon" aria-hidden="true">☰</span>
+        </button>
+
+        <nav id="nav-principal" class="nav-principal" aria-label="Navegación principal">
+            <a href="menu.html" aria-current="page">Menú</a>
+            <a href="registro.html" class="btn-nav-naranja">Registro de clientes</a>
+        </nav>
+    </header>
+
+    <main class="contenido-principal">
+        <section class="introduccion-menu">
+            <p class="eyebrow">CAFETINULL</p>
+            <h1>Nuestro menú</h1>
+            <p>Conoce nuestras opciones de café, baguettes, frappés y pastel.</p>
+        </section>
+
+        <section class="filtros" aria-label="Filtrar productos por categoría">
+            <button class="btn-filtro activo" type="button" data-categoria="todos" aria-pressed="true">Todos</button>
+            <button class="btn-filtro" type="button" data-categoria="cafe" aria-pressed="false">Café</button>
+            <button class="btn-filtro" type="button" data-categoria="baguettes" aria-pressed="false">Baguettes</button>
+            <button class="btn-filtro" type="button" data-categoria="frappe" aria-pressed="false">Frappé</button>
+            <button class="btn-filtro" type="button" data-categoria="pastel" aria-pressed="false">Pastel</button>
+        </section>
+
+        <p id="estado-menu" class="estado-pagina" role="status" aria-live="polite">Cargando menú…</p>
+        <section class="grid-menu" id="grid-productos" aria-label="Productos disponibles"></section>
+
+        <section class="llamada-registro" aria-labelledby="titulo-registro">
+            <div>
+                <h2 id="titulo-registro">¿Quieres registrarte?</h2>
+                <p>Comparte tus datos para formar parte de CafetiNull.</p>
+            </div>
+            <a class="btn-naranja enlace-boton" href="registro.html">Registrarme</a>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>&copy; <span id="anio-actual"></span> CafetiNull <a href="admin/login.php">Administración</a></p>
+    </footer>
+
+    <script src="js/responsive.js" defer></script>
+    <script src="js/menu.js" defer></script>
+</body>
+</html>
